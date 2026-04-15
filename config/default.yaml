@@ -1,0 +1,90 @@
+# Optimize-Browsers Default Configuration
+# =========================================
+# This is the default YAML configuration file for the browser optimization tool.
+# Override these settings via command-line arguments or environment variables.
+#
+# Version: 2.0.0 - All Browsers Support
+
+# Application settings
+application:
+  name: Optimize-Browsers
+  version: 2.0.0
+
+# Default optimization profile
+# Options: HighestPerformance, Balanced, ResourceMin, Enterprise
+profile: HighestPerformance
+
+# URLs to keep active (never sleep/discard)
+# These sites will be excluded from sleeping tabs and memory saver
+keep_awake_urls: []
+  # Examples:
+  # - teams.microsoft.com
+  # - outlook.office.com
+  # - your-company.okta.com
+  # - portal.azure.com
+
+# Extension management
+block_all_extensions: false
+
+# Logging configuration
+logging:
+  # Log level: Debug, Info, Warning, Error, Critical
+  level: Info
+  
+  # Log file path (null for console only)
+  file: null
+  
+  # Maximum log file size in bytes (10MB default)
+  max_size: 10485760
+  
+  # Number of backup log files to keep
+  backup_count: 5
+  
+  # Include timestamps in console output
+  timestamps: true
+
+# Supported browsers (auto-detected, but can be disabled here)
+# Set enabled: false to skip optimization for a specific browser
+browsers:
+  # Chromium-based browsers
+  edge:
+    enabled: true
+  chrome:
+    enabled: true
+  brave:
+    enabled: true
+  opera:
+    enabled: true
+  operagx:
+    enabled: true
+  vivaldi:
+    enabled: true
+  arc:
+    enabled: true
+  chromium:
+    enabled: true
+  
+  # Gecko-based browsers
+  firefox:
+    enabled: true
+  waterfox:
+    enabled: true
+
+# Backup settings
+backup:
+  # Create registry backup before applying changes
+  enabled: true
+  
+  # Backup directory (relative to project root)
+  directory: backups
+  
+  # Keep last N backups
+  keep_count: 5
+
+# Enterprise settings
+enterprise:
+  # Skip confirmation prompts for automation
+  skip_confirmations: false
+  
+  # Exit codes for CI/CD integration
+  strict_exit_codes: true

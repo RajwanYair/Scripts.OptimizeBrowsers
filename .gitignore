@@ -1,0 +1,68 @@
+# Optimize-Browsers .gitignore
+
+# PowerShell
+*.psd1.bak
+*.psm1.bak
+
+# Logs
+*.log
+logs/
+
+# Backups
+backups/
+*.bak
+*.reg
+
+# Temporary files
+*.tmp
+*.temp
+~$*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Editor/IDE
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.sublime-workspace
+*.sublime-project
+.idea/
+*.swp
+*.swo
+*~
+
+# Archive folder (keep the manifest)
+archive/legacy/*
+!archive/legacy/ARCHIVE_MANIFEST.md
+
+# Test outputs
+test-results/
+coverage/
+*.coverage
+
+# Build artifacts
+dist/
+build/
+out/
+
+# Secrets (never commit)
+*.secret
+*.key
+*credentials*
+*.pem
+
+# Local configuration overrides
+config/local.yaml
+config/*.local.yaml

@@ -1,0 +1,182 @@
+# Browser Optimization Profiles Configuration
+# =============================================
+# BKM (Best Known Methods) settings for each optimization profile.
+# Supports ALL major browsers: Edge, Chrome, Firefox, Brave, Opera, Vivaldi, Arc, Waterfox
+#
+# Version: 2.0.0
+
+profiles:
+
+  # ===========================================================================
+  # HIGHEST PERFORMANCE - Maximum speed, aggressive optimizations
+  # ===========================================================================
+  HighestPerformance:
+    description: Maximum speed and responsiveness - uses more resources
+    
+    # Chromium-based browsers: Edge, Chrome, Brave, Opera, Vivaldi, Arc, Chromium
+    chromium_common:
+      HardwareAccelerationModeEnabled: 1    # GPU acceleration
+      BackgroundModeEnabled: 1               # Stay ready for quick launch
+      NetworkPredictionOptions: 0            # Always predict (fastest)
+      TabDiscardingEnabled: 1                # Save memory
+    
+    edge:
+      SleepingTabsEnabled: 1
+      AutoDiscardSleepingTabsEnabled: 1
+      SleepingTabsTimeout: 900               # 15 min (aggressive)
+      StartupBoostEnabled: 1                 # Fast startup
+      EfficiencyModeEnabled: 1
+      EfficiencyMode: 4                      # BalancedSavings
+      RendererCodeIntegrityEnabled: 0        # Faster but less secure
+    
+    chrome:
+      HighEfficiencyModeEnabled: 1           # Memory Saver
+      DnsOverHttpsMode: automatic            # Secure + fast DNS
+    
+    firefox:
+      # Firefox BKM - via policies
+      DisableTelemetry: 1                    # Less background work
+      EnableTrackingProtection_Value: 1      # Block trackers = faster
+      DisablePocket: 1                       # Fewer features = faster
+      HardwareAcceleration: 1
+      NetworkPredictor: 1                    # DNS prefetch
+    
+    brave:
+      BraveShieldsEnabled: 1                 # Blocks ads = faster loads
+    
+    opera:
+      # Opera-specific optimizations
+      TurboModeEnabled: 0                    # Disable compression for speed
+    
+    vivaldi:
+      # Vivaldi respects Chromium policies
+
+  # ===========================================================================
+  # BALANCED - Good performance with moderate resource usage  
+  # ===========================================================================
+  Balanced:
+    description: Balance between performance and resource usage
+    
+    chromium_common:
+      HardwareAccelerationModeEnabled: 1
+      BackgroundModeEnabled: 0               # Save resources when closed
+      NetworkPredictionOptions: 1            # WiFi only
+      TabDiscardingEnabled: 1
+    
+    edge:
+      SleepingTabsEnabled: 1
+      AutoDiscardSleepingTabsEnabled: 1
+      SleepingTabsTimeout: 1800              # 30 min
+      StartupBoostEnabled: 1
+      EfficiencyModeEnabled: 1
+      EfficiencyMode: 4
+      RendererCodeIntegrityEnabled: 1        # Keep security
+    
+    chrome:
+      HighEfficiencyModeEnabled: 1
+    
+    firefox:
+      DisableTelemetry: 1
+      EnableTrackingProtection_Value: 1
+      HardwareAcceleration: 1
+      NetworkPredictor: 1
+      DisablePocket: 1
+    
+    brave:
+      BraveShieldsEnabled: 1
+
+  # ===========================================================================
+  # RESOURCE MIN - Minimum resources, battery saver
+  # ===========================================================================
+  ResourceMin:
+    description: Minimum resource usage - ideal for battery/low-spec machines
+    
+    chromium_common:
+      HardwareAccelerationModeEnabled: 1     # Still use GPU (efficient)
+      BackgroundModeEnabled: 0
+      NetworkPredictionOptions: 2            # Disabled
+      TabDiscardingEnabled: 1
+    
+    edge:
+      SleepingTabsEnabled: 1
+      AutoDiscardSleepingTabsEnabled: 1
+      SleepingTabsTimeout: 300               # 5 min (aggressive save)
+      StartupBoostEnabled: 0                 # No background processes
+      EfficiencyModeEnabled: 1
+      EfficiencyMode: 0                      # AlwaysActive efficiency
+    
+    chrome:
+      HighEfficiencyModeEnabled: 1
+    
+    firefox:
+      DisableTelemetry: 1
+      EnableTrackingProtection_Value: 1
+      HardwareAcceleration: 1
+      NetworkPredictor: 0                    # Disabled
+      DisablePocket: 1
+    
+    brave:
+      BraveShieldsEnabled: 1
+
+  # ===========================================================================
+  # ENTERPRISE - Corporate-friendly with security focus
+  # ===========================================================================
+  Enterprise:
+    description: Enterprise settings - security-focused with performance
+    
+    chromium_common:
+      HardwareAccelerationModeEnabled: 1
+      BackgroundModeEnabled: 0
+      NetworkPredictionOptions: 1            # WiFi only
+      TabDiscardingEnabled: 1
+      SitePerProcess: 1                      # Security isolation
+    
+    edge:
+      SleepingTabsEnabled: 1
+      AutoDiscardSleepingTabsEnabled: 1
+      SleepingTabsTimeout: 1800
+      StartupBoostEnabled: 1
+      EfficiencyModeEnabled: 1
+      EfficiencyMode: 4
+      RendererCodeIntegrityEnabled: 1        # Security
+      SmartScreenEnabled: 1                  # Security
+      TyposquattingCheckerEnabled: 1         # Security
+    
+    chrome:
+      HighEfficiencyModeEnabled: 1
+      SafeBrowsingEnabled: 1                 # Security
+    
+    firefox:
+      DisableTelemetry: 1
+      EnableTrackingProtection_Value: 1
+      HardwareAcceleration: 1
+      NetworkPredictor: 1
+      DisablePocket: 1
+      BlockAboutConfig: 1                    # Prevent user changes
+      SSLVersionMin: tls1.2                  # Modern TLS only
+    
+    brave:
+      BraveShieldsEnabled: 1
+
+# ===========================================================================
+# BKM (Best Known Methods) Reference
+# ===========================================================================
+#
+# CHROMIUM-BASED BROWSERS:
+# - HardwareAccelerationModeEnabled: GPU offloading for better performance
+# - NetworkPredictionOptions: 0=always, 1=wifi, 2=never
+# - TabDiscardingEnabled: Release memory from inactive tabs
+# - BackgroundModeEnabled: Keep running when closed
+#
+# EDGE-SPECIFIC:
+# - SleepingTabsEnabled: Put inactive tabs to sleep
+# - StartupBoostEnabled: Pre-launch for faster startup
+# - EfficiencyMode: 0=AlwaysActive, 4=BalancedSavings
+#
+# FIREFOX (GECKO):
+# - NetworkPredictor: DNS prefetching
+# - EnableTrackingProtection: Block trackers (faster page loads)
+# - HardwareAcceleration: GPU rendering
+#
+# BRAVE-SPECIFIC:
+# - BraveShieldsEnabled: Block ads/trackers (faster + private)

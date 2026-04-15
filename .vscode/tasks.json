@@ -1,0 +1,128 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Run: Apply Performance Profile",
+            "type": "shell",
+            "command": "py",
+            "args": ["-3", "optimize-browsers.py", "apply", "--profile", "highest_performance", "--verbose"],
+            "group": "build",
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Run: Apply Balanced Profile",
+            "type": "shell",
+            "command": "py",
+            "args": ["-3", "optimize-browsers.py", "apply", "--profile", "balanced", "--verbose"],
+            "group": "build",
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Run: Dry Run (Preview Changes)",
+            "type": "shell",
+            "command": "py",
+            "args": ["-3", "optimize-browsers.py", "apply", "--profile", "highest_performance", "--dry-run", "--verbose"],
+            "group": "build",
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Run: Show Status",
+            "type": "shell",
+            "command": "py",
+            "args": ["-3", "optimize-browsers.py", "status"],
+            "group": "build",
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Run: List Browsers",
+            "type": "shell",
+            "command": "py",
+            "args": ["-3", "optimize-browsers.py", "list-browsers"],
+            "group": "build",
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Run: Show Info",
+            "type": "shell",
+            "command": "py",
+            "args": ["-3", "optimize-browsers.py", "info"],
+            "group": "build",
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Test: Run All Tests",
+            "type": "shell",
+            "command": "py",
+            "args": ["-3", "-m", "pytest", "tests/", "-v", "--tb=short"],
+            "group": {
+                "kind": "test",
+                "isDefault": true
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Test: Run with Coverage",
+            "type": "shell",
+            "command": "py",
+            "args": ["-3", "-m", "pytest", "tests/", "-v", "--cov=src/optimize_browsers", "--cov-report=term-missing"],
+            "group": "test",
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Install: Dependencies",
+            "type": "shell",
+            "command": "py",
+            "args": ["-3", "-m", "pip", "install", "-e", ".[dev]"],
+            "group": "none",
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Install: Quick Dependencies",
+            "type": "shell",
+            "command": "py",
+            "args": ["-3", "-m", "pip", "install", "click", "rich", "pydantic", "pyyaml", "pytest"],
+            "group": "none",
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "problemMatcher": []
+        }
+    ]
+}

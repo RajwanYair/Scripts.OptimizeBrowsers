@@ -1,0 +1,68 @@
+{
+    // Python interpreter path (auto-detect common locations)
+    "python.defaultInterpreterPath": "${env:LOCALAPPDATA}\\Python\\bin\\python3.exe",
+    
+    // Terminal environment - add Python to PATH
+    "terminal.integrated.env.windows": {
+        "PATH": "${env:LOCALAPPDATA}\\Python\\bin;${env:LOCALAPPDATA}\\Programs\\Python\\Python313;${env:LOCALAPPDATA}\\Programs\\Python\\Python312;${env:LOCALAPPDATA}\\Programs\\Python\\Python311;${env:PATH}",
+        "PYTHONPATH": "${workspaceFolder}\\src"
+    },
+    "terminal.integrated.env.linux": {
+        "PYTHONPATH": "${workspaceFolder}/src"
+    },
+    "terminal.integrated.env.osx": {
+        "PYTHONPATH": "${workspaceFolder}/src"
+    },
+    
+    // Default terminal profile
+    "terminal.integrated.defaultProfile.windows": "PowerShell",
+    "terminal.integrated.profiles.windows": {
+        "PowerShell": {
+            "source": "PowerShell",
+            "args": ["-NoLogo"],
+            "icon": "terminal-powershell"
+        },
+        "Command Prompt": {
+            "path": "cmd.exe",
+            "icon": "terminal-cmd"
+        },
+        "Python": {
+            "path": "${env:LOCALAPPDATA}\\Python\\bin\\python3.exe",
+            "args": ["-i"],
+            "icon": "python"
+        }
+    },
+    
+    // Python settings
+    "python.analysis.typeCheckingMode": "basic",
+    "python.analysis.autoImportCompletions": true,
+    
+    // Testing
+    "python.testing.pytestEnabled": true,
+    "python.testing.pytestArgs": [
+        "tests"
+    ],
+    
+    // Editor settings for Python
+    "[python]": {
+        "editor.formatOnSave": true,
+        "editor.codeActionsOnSave": {
+            "source.organizeImports": "explicit"
+        },
+        "editor.defaultFormatter": "ms-python.black-formatter"
+    },
+    
+    // File associations
+    "files.associations": {
+        "*.yaml": "yaml",
+        "*.yml": "yaml"
+    },
+    
+    // Exclude from search
+    "search.exclude": {
+        "**/archive/**": true,
+        "**/.venv/**": true,
+        "**/__pycache__/**": true,
+        "**/.pytest_cache/**": true
+    }
+}

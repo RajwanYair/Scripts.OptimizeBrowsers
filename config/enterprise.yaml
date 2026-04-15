@@ -1,0 +1,54 @@
+# Enterprise Configuration Example
+# =================================
+# Sample configuration for enterprise/corporate deployment.
+
+application:
+  name: Optimize-Browsers
+  version: 1.0.0
+
+# Use balanced profile for corporate environments
+profile: Balanced
+
+# Corporate URLs to keep active
+keep_awake_urls:
+  - teams.microsoft.com
+  - outlook.office.com
+  - outlook.office365.com
+  - portal.azure.com
+  - myapps.microsoft.com
+  - login.microsoftonline.com
+  # Add your organization's SSO/IdP
+  # - your-company.okta.com
+  # - sso.your-company.com
+
+# Block all extensions by default (security-focused)
+block_all_extensions: false
+
+# Enhanced logging for enterprise
+logging:
+  level: Info
+  file: C:\ProgramData\OptimizeBrowsers\logs\optimize-browsers.log
+  max_size: 10485760
+  backup_count: 10
+  timestamps: true
+
+# All browsers enabled
+browsers:
+  edge:
+    enabled: true
+    policy_path: HKLM:\SOFTWARE\Policies\Microsoft\Edge
+  
+  chrome:
+    enabled: true
+    policy_path: HKLM:\SOFTWARE\Policies\Google\Chrome
+
+# Backup configuration
+backup:
+  enabled: true
+  directory: C:\ProgramData\OptimizeBrowsers\backups
+  keep_count: 10
+
+# Enterprise automation settings
+enterprise:
+  skip_confirmations: true
+  strict_exit_codes: true

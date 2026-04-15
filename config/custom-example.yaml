@@ -1,0 +1,165 @@
+# Custom Optimize-Browsers Configuration Example
+# ===============================================
+# This file demonstrates how to create custom profiles with inheritance,
+# browser-specific overrides, and site-specific exceptions.
+#
+# Load this file with: optimize-browsers apply --config custom-example.yaml
+
+# Define custom profiles (extends built-in profiles)
+profiles:
+  # Example 1: Custom profile extending "balanced"
+  my_custom:
+    extends: balanced
+    description: "My custom balanced settings with tweaks"
+
+    # Override specific settings for all browsers
+    overrides:
+      # Chromium settings apply to Edge, Chrome, Brave, Opera, etc.
+      chromium:
+        SleepingTabsTimeout: 1800 # 30 min instead of balanced default
+        NetworkPredictionOptions: 2 # On Wifi only
+
+      # Firefox-specific overrides
+      firefox:
+        EnableTrackingProtection_Value: 2 # Strict tracking protection
+        DisableTelemetry: 1
+
+    # Browser-specific exceptions
+    exceptions:
+      edge:
+        # Keep these sites from sleeping (Edge only)
+        keep_awake:
+          - "teams.microsoft.com"
+          - "outlook.office.com"
+          - "portal.azure.com"
+
+      chrome:
+        # Chrome-specific keep-awake list
+        keep_awake:
+          - "mail.google.com"
+          - "calendar.google.com"
+
+  # Example 2: Developer profile for coding workloads
+  developer:
+    extends: highest_performance
+    description: "Optimized for development with IDE integration"
+
+    overrides:
+      chromium:
+        HardwareAccelerationModeEnabled: 1
+        BackgroundModeEnabled: 1
+        # Disable tab sleeping for dev tools
+        SleepingTabsEnabled: 0
+
+      firefox:
+        HardwareAcceleration: 1
+        DisableDeveloperTools: 0 # Keep dev tools enabled
+
+    exceptions:
+      all:
+        keep_awake:
+          - "localhost:*"
+          - "127.0.0.1:*"
+          - "*.local"
+          - "github.com"
+          - "stackoverflow.com"
+
+  # Example 3: Gaming profile with maximum performance
+  gaming:
+    extends: highest_performance
+    description: "Ultra performance for gaming and streaming"
+
+    overrides:
+      chromium:
+        HardwareAccelerationModeEnabled: 1
+        NetworkPredictionOptions: 0 # Always predict
+        AutoDiscardSleepingTabsEnabled: 0 # Never discard
+
+      # Opera GX specific
+      opera_gx:
+        GXModeEnabled: 1
+        RAMLimiterEnabled: 0 # No RAM limit
+
+    exceptions:
+      all:
+        keep_awake:
+          - "*.twitch.tv"
+          - "*.youtube.com"
+          - "discord.com"
+          - "store.steampowered.com"
+
+# Global settings (apply to all profiles)
+settings:
+  # Keep these URLs active across all profiles
+  keep_awake_urls:
+    - "*.your-company.com"
+
+  # Extension management
+  extensions:
+    # Block all extensions except allowlist
+    block_all_extensions: false
+
+    # Force-install extensions (by ID)
+    force_install: []
+      # - "cjpalhdlnbpafiamejdnhcphjbkeiagm"  # uBlock Origin
+
+    # Blocked extensions (by ID)
+    blocked: []
+
+  # Download restrictions
+  downloads:
+    # Allowed download types
+    allowed_types:
+      - "pdf"
+      - "docx"
+      - "xlsx"
+      - "zip"
+
+    # Default download location (null = browser default)
+    default_location: null
+
+    # Prompt for download location
+    prompt_for_download: true
+
+# Browser-specific global settings
+browsers:
+  edge:
+    enabled: true
+    # Edge-specific settings that apply to all profiles
+    settings:
+      EdgeEnhanceImagesEnabled: 1
+
+  chrome:
+    enabled: true
+    settings:
+      ChromeCleanupEnabled: 1
+
+  firefox:
+    enabled: true
+    settings:
+      DisablePocket: 1
+
+  brave:
+    enabled: true
+    settings:
+      BraveRewardsEnabled: 0
+
+# Policy deployment options
+deployment:
+  # Prefer admin-level policies when available
+  prefer_admin: true
+
+  # Skip browsers with errors (continue with others)
+  skip_on_error: true
+
+  # Backup policies before applying
+  backup_before_apply: true
+
+  # Backup location
+  backup_location: "~/.config/optimize-browsers/backups"
+
+# Logging configuration
+logging:
+  level: Info
+  file: null
+  verbose: false
